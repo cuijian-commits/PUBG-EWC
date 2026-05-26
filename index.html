@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PUBG EWC 2026 진출팀 산정기</title>
+<style>
+:root {
+  --bg: #0f1419;
+  --surface: #1a2028;
+  --surface-2: #232a35;
+  --border: #2d3441;
+  --text: #e8eaed;
+  --text-muted: #9aa0a6;
+  --accent: #ffa116;
+  --accent-soft: rgba(255, 161, 22, 0.12);
+  --info: #4dabf7;
+  --info-soft: rgba(77, 171, 247, 0.12);
+  --warn: #ff6b6b;
+  --warn-soft: rgba(255, 107, 107, 0.12);
+  --success: #51cf66;
+  --success-soft: rgba(81, 207, 102, 0.12);
+  --purple: #b197fc;
+  --purple-soft: rgba(177, 151, 252, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.container { max-width: 1200px; margin: 0 auto; }
+
+header {
+  text-align: center;
+  padding: 24px 0 32px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+header p { color: var(--text-muted); font-size: 14px; }
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  padding: 12px 20px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+  margin-bottom: -1px;
+}
+
+.tab:hover { color: var(--text); }
+.tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.info-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.info-box strong { color: var(--accent); }
+.info-box ul { margin: 6px 0 0 18px; color: var(--text-muted); }
+.info-box li { margin: 2px 0; }
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.toolbar select, .toolbar input {
+  flex: 1;
+  min-width: 200px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+button {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+button:hover { background: var(--border); }
+button.primary {
+  background: var(--accent);
+  color: #1a1a1a;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+button.primary:hover { background: #ffb340; }
+button.danger { color: var(--warn); border-color: var(--warn-soft); }
+button.danger:hover { background: var(--warn-soft); }
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 760px;
+}
+
+thead { background: var(--surface-2); }
+
+th {
+  text-align: center;
+  padding: 12px 8px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+th.team-col { text-align: left; }
+th.total-col { color: var(--accent); }
+
+td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+td.team-col { text-align: left; font-weight: 500; }
+
+.region-tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 6px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border-radius: 3px;
+  margin-left: 6px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+td input[type="number"] {
+  width: 100%;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 5px 4px;
+  text-align: center;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+td input[type="number"]:hover { border-color: var(--border); }
+td input[type="number"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+td.total {
+  text-align: center;
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+/* PGS 슬롯 상위 9팀 강조 */
+tr.pgs-qualified {
+  background: rgba(255, 161, 22, 0.08);
+}
+tr.pgs-qualified td.team-col {
+  border-left: 3px solid var(--accent);
+}
+tr.pgs-qualified td.rank-col {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* TWIS 행 - 직행이라 PGS 슬롯 미부여 */
+tr.twis-row {
+  background: rgba(77, 171, 247, 0.08);
+}
+tr.twis-row td.team-col {
+  border-left: 3px solid var(--info);
+}
+tr.twis-row td.rank-col {
+  color: var(--info);
+}
+
+/* 컷오프 라인 - 9위/10위 아래에 점선 */
+tr.cutoff-line td {
+  border-bottom: 2px dashed var(--accent) !important;
+}
+
+td.rank-col {
+  text-align: center;
+  font-weight: 600;
+  color: var(--text-muted);
+  width: 40px;
+  font-size: 13px;
+}
+
+.status-tag {
+  display: inline-block;
+  font-size: 9px;
+  padding: 2px 5px;
+  border-radius: 3px;
+  margin-left: 6px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  vertical-align: middle;
+}
+.status-tag.pgs { background: var(--accent); color: #1a1a1a; }
+.status-tag.twis { background: var(--info); color: #1a1a1a; }
+
+td.actions { text-align: center; }
+
+.remove-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  border-radius: 4px;
+}
+.remove-btn:hover { background: var(--warn-soft); color: var(--warn); }
+
+.calc-btn-wrap { margin: 20px 0; }
+
+.calc-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #1a1a1a;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.5px;
+}
+.calc-btn:hover { background: #ffb340; transform: translateY(-1px); }
+
+.warning {
+  background: var(--warn-soft);
+  border: 1px solid var(--warn);
+  color: var(--warn);
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.result {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  margin-top: 16px;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.result-header h2 { font-size: 20px; font-weight: 700; }
+.result-header .count { font-size: 14px; color: var(--text-muted); font-weight: 600; }
+
+.result-section { margin-bottom: 20px; }
+
+.result-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
+}
+
+.team-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--surface-2);
+  border-radius: 6px;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.team-row.direct { background: var(--info-soft); border-left: 3px solid var(--info); }
+.team-row.twis-pgs { background: var(--info-soft); }
+.team-row.simulated { background: var(--purple-soft); border-left: 3px solid var(--purple); }
+
+.rank-badge {
+  min-width: 30px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.team-name { flex: 1; font-weight: 600; }
+
+.region-pill {
+  font-size: 10px;
+  padding: 2px 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.points {
+  min-width: 50px;
+  text-align: right;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.sim-tag {
+  font-size: 10px;
+  padding: 2px 6px;
+  background: var(--purple-soft);
+  color: var(--purple);
+  border-radius: 3px;
+  margin-left: 6px;
+}
+
+.regional-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.regional-row:last-child { border-bottom: none; }
+
+.regional-name { min-width: 130px; font-weight: 600; font-size: 13px; }
+.regional-content { flex: 1; }
+
+.region-team {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--surface-2);
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 2px 4px 2px 0;
+}
+
+.skip-badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin: 4px 4px 0 0;
+}
+
+.skip-badge.twis {
+  background: var(--info-soft);
+  color: var(--info);
+  border: 1px solid var(--info);
+}
+
+.skip-badge.pgs {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid var(--warn);
+}
+
+.skip-badge.sim {
+  background: var(--purple-soft);
+  color: var(--purple);
+  border: 1px solid var(--purple);
+}
+
+.final-list { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+
+.final-team {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--surface-2);
+  border-radius: 4px;
+  margin: 3px;
+  font-size: 13px;
+}
+.final-team .n { color: var(--text-muted); font-size: 11px; margin-right: 4px; }
+
+details { margin-bottom: 12px; }
+
+summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  user-select: none;
+}
+summary:hover { background: var(--surface-2); }
+
+/* 시뮬레이션 모드 스타일 */
+.sim-info {
+  background: var(--purple-soft);
+  border: 1px solid var(--purple);
+  border-left: 3px solid var(--purple);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.sim-info strong { color: var(--purple); }
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sim-region-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.sim-region-title {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 10px;
+  color: var(--accent);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sim-team-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+.sim-team-item label {
+  flex: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sim-team-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--purple);
+}
+
+.sim-team-item .rank {
+  color: var(--text-muted);
+  font-size: 11px;
+  min-width: 20px;
+  font-weight: 600;
+}
+
+.sim-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.preset-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.preset-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.preset-btn {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  display: block;
+}
+
+.preset-btn:hover {
+  background: var(--purple-soft);
+  border-color: var(--purple);
+}
+
+.preset-btn .preset-name {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.preset-btn .preset-desc {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.sim-count-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--purple-soft);
+  color: var(--purple);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 8px;
+}
+
+@media (max-width: 720px) {
+  body { padding: 12px; }
+  header h1 { font-size: 22px; }
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .toolbar select, .toolbar input { min-width: 100%; }
+  .regional-row { flex-direction: column; gap: 4px; }
+  .regional-name { min-width: auto; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>PUBG EWC 2026 진출팀 산정기</h1>
+  <p>PGS 누적 포인트 + 지역 시드 → 자동 24팀 산출</p>
+</header>
+
+<div class="tabs">
+  <button class="tab active" data-tab="real">📊 실제 모드 (PGS 점수 입력)</button>
+  <button class="tab" data-tab="sim">🧪 시뮬레이션 모드</button>
+</div>
+
+<!-- 실제 모드 -->
+<div class="tab-panel active" id="tab-real">
+
+<div class="info-box">
+  <strong>적용 규칙</strong>
+  <ul>
+    <li>전년 우승팀 <b>TWISTED MINDS</b> 직행 (1팀)</li>
+    <li>PGS 누적 포인트 상위 9팀 → PGS 슬롯 (TWIS가 9위 안이면 10위까지)</li>
+    <li>7개 지역 × 2시드 = 14팀 (PGS 슬롯·TWIS 중복 시 자동으로 다음 순위로 밀림)</li>
+  </ul>
+</div>
+
+<div class="toolbar">
+  <select id="team-add-select">
+    <option value="">— 신규 PGS 출전팀 추가 —</option>
+  </select>
+  <button id="add-team-btn">＋ 추가</button>
+  <button id="save-btn">💾 저장</button>
+  <button id="load-btn">📂 불러오기</button>
+  <button id="reset-btn" class="danger">🔄 초기 데이터로</button>
+</div>
+
+<details open>
+<summary>PGS 포인트 입력표 (PGS1~6, 자동 정렬) — <span style="color: var(--accent); font-weight: 700;">■</span> 상위 9팀 PGS 슬롯 · <span style="color: var(--info); font-weight: 700;">■</span> TWIS 직행</summary>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+  <th style="width: 40px;">#</th>
+  <th class="team-col">팀</th>
+  <th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th>
+  <th class="total-col">합계</th>
+  <th></th>
+</tr>
+</thead>
+<tbody id="pgs-tbody"></tbody>
+</table>
+</div>
+</details>
+
+<div class="calc-btn-wrap">
+  <button class="calc-btn" id="calc-btn">🏆 EWC 2026 진출 24팀 산정</button>
+</div>
+
+<div id="warning-box"></div>
+<div id="result-box"></div>
+
+</div>
+
+<!-- 시뮬레이션 모드 -->
+<div class="tab-panel" id="tab-sim">
+
+<div class="sim-info">
+  <strong>🧪 시뮬레이션 모드</strong>
+  <ul>
+    <li>각 지역 1, 2위 팀을 체크하면 <b>"이 팀이 PGS 시드로 간다"</b>고 가정합니다</li>
+    <li>체크된 팀 = PGS 슬롯으로 처리 → 지역 시드는 자동으로 다음 순위로 밀림</li>
+    <li>실제 PGS 점수와 무관하게 가상 시나리오를 테스트할 수 있습니다</li>
+    <li>최대 9팀까지 체크 가능 (PGS 슬롯은 9팀이므로)</li>
+  </ul>
+</div>
+
+<div class="preset-section">
+  <div class="preset-title">⚡ 빠른 시나리오 (클릭으로 자동 설정)</div>
+  <div class="preset-grid" id="preset-grid"></div>
+</div>
+
+<div class="sim-actions">
+  <button id="sim-clear-btn">🔄 모두 해제</button>
+  <button id="sim-all-1st-btn">✓ 모든 지역 1위 체크</button>
+  <button id="sim-all-12-btn">✓ 모든 지역 1, 2위 체크</button>
+  <span class="sim-count-badge" id="sim-count-badge">선택: 0팀</span>
+</div>
+
+<div class="sim-grid" id="sim-grid"></div>
+
+<div class="calc-btn-wrap">
+  <button class="calc-btn" id="sim-calc-btn">🏆 시뮬레이션 결과 보기</button>
+</div>
+
+<div id="sim-result-box"></div>
+
+</div>
+
+</div>
+
+<script>
+const REGIONS = {
+  'PWS': { name: 'KR-PWS', label: 'PWS' },
+  'PEC': { name: 'EMEA-PEC', label: 'PEC' },
+  'PMS': { name: 'AM-PAS', label: 'PAS' },
+  'PTS': { name: 'TH-PTS', label: 'PTS' },
+  'PVS': { name: 'VN-PVS', label: 'PVS' },
+  'APAC': { name: 'REST OF APAC-PMS', label: 'APAC' },
+  'PCL': { name: 'CN-PCL', label: 'PCL' }
+};
+
+const REGION_RANKINGS = {
+  'PWS': ['DN SOOPers', 'Geekay Esports', 'T1', 'Gen.G Esports', 'Divine', 'Star Balloon', 'AZLA PENTAGRAM', 'Vex E-Sports'],
+  'PEC': ['NAVI', 'VIRTUS.PRO', 'TWISTED MINDS', 'Team Vitality', 'Team Nemesis', 'noslack', 'PGG', 'SBUL'],
+  'PMS': ['Team Falcons', 'Team Liquid', 'Godlike', 'FURIA', 'Copenhagen Wolves', 'ROC Esports', 'TOYO', 'Bestia'],
+  'PTS': ['Made in Thailand', 'FULL SENSE', 'Sharper Esport', 'Buriram United Esports', 'eArena', 'Theerathon Five'],
+  'PVS': ["Anyone's Legend", 'The Expendables', 'The Vicious Esports', 'Team Flash', 'TDT Esports', 'Unicorn Cyber Esports'],
+  'APAC': ['SE', 'VEGA Esports', 'VG', 'AE', 'ORG', 'HPPY', 'Xmen', 'GSW'],
+  'PCL': ['17 Gaming', 'JD Gaming', 'Four Angry Men', 'Petrichor Road', 'TYLOO', 'Weibo Gaming', 'EDWARD GAMING', 'XY', 'Golden Quester Gaming', 'NM', 'Nirvana Gaming', 'NewHappy Esports', 'RainBowStyle', 'BBT', 'Jian Rong Gaming', 'SOY MILK SQUAD', 'MKL', 'G2HAPPY', 'BM2', 'Change The Game']
+};
+
+const TEAM_TO_REGION = {};
+Object.keys(REGION_RANKINGS).forEach(r => REGION_RANKINGS[r].forEach(t => { TEAM_TO_REGION[t] = r; }));
+const TWIS = 'TWISTED MINDS';
+
+const TEAM_ALIASES = {
+  'GAM x TE': 'The Expendables',
+  'Shadow Esports': 'SE',
+  'AG.AL': "Anyone's Legend"
+};
+
+function normalizeTeamName(name){ return TEAM_ALIASES[name] || name; }
+
+const INITIAL_DATA = [
+  { team: 'NAVI', pgs: [13, 30, 26, 2, 0, 0] },
+  { team: 'Petrichor Road', pgs: [30, 20, 18, 5, 0, 0] },
+  { team: 'VIRTUS.PRO', pgs: [0, 0, 60, 11, 0, 0] },
+  { team: 'T1', pgs: [15, 0, 40, 24, 0, 0] },
+  { team: 'eArena', pgs: [1, 4, 48, 0, 0, 0] },
+  { team: "Anyone's Legend", pgs: [17, 24, 10, 9, 0, 0] },
+  { team: '17 Gaming', pgs: [0, 13, 34, 0, 0, 0] },
+  { team: 'Made in Thailand', pgs: [20, 2, 14, 30, 0, 0] },
+  { team: 'Four Angry Men', pgs: [24, 7, 2, 17, 0, 0] },
+  { team: 'DN SOOPers', pgs: [7, 17, 8, 7, 0, 0] },
+  { team: 'Crazy Raccoon', pgs: [0, 1, 30, 1, 0, 0] },
+  { team: 'JD Gaming', pgs: [1, 0, 22, 0, 0, 0] },
+  { team: 'TWISTED MINDS', pgs: [4, 15, 2, 20, 0, 0] },
+  { team: 'Finhay Cerberus', pgs: [11, 3, 0, 4, 0, 0] },
+  { team: 'Team Falcons', pgs: [2, 11, 0, 15, 0, 0] },
+  { team: 'Team Vitality', pgs: [0, 9, 4, 0, 0, 0] },
+  { team: 'S2G Esports', pgs: [9, 0, 0, 0, 0, 0] },
+  { team: 'The Expendables', pgs: [5, 1, 0, 1, 0, 0] },
+  { team: 'FURIA', pgs: [1, 5, 0, 1, 0, 0] },
+  { team: 'Team Liquid', pgs: [0, 0, 6, 3, 0, 0] },
+  { team: 'FULL SENSE', pgs: [3, 1, 0, 0, 0, 0] },
+  { team: 'Theerathon Five', pgs: [0, 0, 2, 0, 0, 0] },
+  { team: 'Gen.G Esports', pgs: [0, 0, 0, 13, 0, 0] },
+  { team: 'Change The Game', pgs: [0, 0, 0, 0, 0, 0] }
+];
+
+const STORAGE_KEY = 'pubg_ewc_pgs_data';
+
+let pgsData = (function(){
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return JSON.parse(saved);
+  } catch(e) {}
+  return JSON.parse(JSON.stringify(INITIAL_DATA));
+})();
+
+let simSelected = new Set(); // 시뮬레이션에서 선택된 팀들
+
+function autoSave(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(pgsData)); } catch(e) {}
+}
+
+function getTotal(team){
+  return team.pgs.reduce((s, x) => s + (parseInt(x) || 0), 0);
+}
+
+function getRegionLabel(teamName){
+  const normalized = normalizeTeamName(teamName);
+  const r = TEAM_TO_REGION[normalized];
+  if (r) return REGIONS[r].label;
+  const extra = {
+    'S2G Esports': 'PEC',
+    'Finhay Cerberus': 'PVS',
+    'Crazy Raccoon': 'PWS'
+  };
+  return extra[teamName] || '?';
+}
+
+// 탭 전환
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+  });
+});
+
+// ============ 실제 모드 ============
+function populateTeamSelect(){
+  const sel = document.getElementById('team-add-select');
+  const used = new Set(pgsData.map(d => normalizeTeamName(d.team)));
+  sel.innerHTML = '<option value="">— 신규 PGS 출전팀 추가 —</option>';
+  Object.keys(REGIONS).forEach(rKey => {
+    const grp = document.createElement('optgroup');
+    grp.label = REGIONS[rKey].name;
+    REGION_RANKINGS[rKey].forEach(t => {
+      if (!used.has(t)) {
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = t;
+        grp.appendChild(opt);
+      }
+    });
+    if (grp.children.length > 0) sel.appendChild(grp);
+  });
+}
+
+function renderTable(){
+  const tbody = document.getElementById('pgs-tbody');
+  tbody.innerHTML = '';
+  const sorted = [...pgsData].map((d, i) => ({...d, _idx: i})).sort((a, b) => getTotal(b) - getTotal(a));
+  
+  // PGS 슬롯 컷오프 결정: TWIS가 상위 9위 안에 들면 10위까지, 아니면 9위까지
+  const twisInTop9 = sorted.slice(0, 9).some(s => normalizeTeamName(s.team) === TWIS);
+  const cutoffRank = twisInTop9 ? 10 : 9;
+  
+  sorted.forEach((row, rank) => {
+    const tr = document.createElement('tr');
+    const total = getTotal(row);
+    const isTwis = normalizeTeamName(row.team) === TWIS;
+    const isInPgsRange = rank < cutoffRank;
+    const isPgsQualified = isInPgsRange && !isTwis;
+    
+    let rowClass = '';
+    if (isTwis && isInPgsRange) rowClass = 'twis-row';
+    else if (isPgsQualified) rowClass = 'pgs-qualified';
+    
+    // 컷오프 라인 (9위 또는 10위 아래에 점선)
+    if (rank === cutoffRank - 1) rowClass += ' cutoff-line';
+    
+    if (rowClass) tr.className = rowClass.trim();
+    
+    let statusTag = '';
+    if (isTwis) statusTag = '<span class="status-tag twis">직행</span>';
+    else if (isPgsQualified) statusTag = '<span class="status-tag pgs">PGS</span>';
+    
+    tr.innerHTML = `
+      <td class="rank-col">${rank + 1}</td>
+      <td class="team-col">
+        ${row.team}${statusTag}<span class="region-tag">${getRegionLabel(row.team)}</span>
+      </td>
+      ${row.pgs.map((v, i) => `
+        <td><input type="number" min="0" value="${v}" data-row="${row._idx}" data-col="${i}" /></td>
+      `).join('')}
+      <td class="total">${total}</td>
+      <td class="actions">
+        <button class="remove-btn" data-remove="${row._idx}" title="삭제">×</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  tbody.querySelectorAll('input[type="number"]').forEach(inp => {
+    inp.addEventListener('change', function(){
+      const r = parseInt(this.dataset.row);
+      const c = parseInt(this.dataset.col);
+      pgsData[r].pgs[c] = parseInt(this.value) || 0;
+      autoSave();
+      renderTable();
+    });
+  });
+  tbody.querySelectorAll('button[data-remove]').forEach(btn => {
+    btn.addEventListener('click', function(){
+      const idx = parseInt(this.dataset.remove);
+      pgsData.splice(idx, 1);
+      autoSave();
+      renderTable();
+      populateTeamSelect();
+    });
+  });
+}
+
+document.getElementById('add-team-btn').addEventListener('click', function(){
+  const sel = document.getElementById('team-add-select');
+  if (!sel.value) return;
+  pgsData.push({ team: sel.value, pgs: [0, 0, 0, 0, 0, 0] });
+  autoSave();
+  renderTable();
+  populateTeamSelect();
+});
+
+document.getElementById('save-btn').addEventListener('click', function(){
+  autoSave();
+  alert('저장 완료!');
+});
+
+document.getElementById('load-btn').addEventListener('click', function(){
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      pgsData = JSON.parse(saved);
+      renderTable();
+      populateTeamSelect();
+      alert('불러오기 완료!');
+    } else { alert('저장된 데이터가 없습니다.'); }
+  } catch(e) { alert('불러오기 실패: ' + e.message); }
+});
+
+document.getElementById('reset-btn').addEventListener('click', function(){
+  if (confirm('서킷 1 초기 데이터로 되돌리시겠습니까?')) {
+    pgsData = JSON.parse(JSON.stringify(INITIAL_DATA));
+    autoSave();
+    renderTable();
+    populateTeamSelect();
+    document.getElementById('result-box').innerHTML = '';
+    document.getElementById('warning-box').innerHTML = '';
+  }
+});
+
+// 핵심 산정 함수 (실제 모드와 시뮬레이션 모드 공용)
+function calculateQualifiers(pgsQualifiedTeams, twisInPGS, isSimulation){
+  const regionalSeeds = {};
+  const warnings = [];
+  
+  Object.keys(REGIONS).forEach(rKey => {
+    const ranking = REGION_RANKINGS[rKey];
+    const isPEC = rKey === 'PEC';
+    const result = [];
+    const skipped = [];
+    let idx = 0;
+
+    while (result.length < 2 && idx < ranking.length) {
+      const team = ranking[idx];
+      if (team === TWIS && isPEC) {
+        skipped.push({ team, reason: 'TWIS 직행' });
+        idx++; continue;
+      }
+      if (pgsQualifiedTeams.includes(team)) {
+        skipped.push({ team, reason: isSimulation ? '시뮬: PGS 시드' : 'PGS 슬롯' });
+        idx++; continue;
+      }
+      result.push(team);
+      idx++;
+    }
+
+    if (result.length < 2) {
+      warnings.push(`${REGIONS[rKey].name} 지역의 시드 후보 순위 데이터가 부족합니다.`);
+    }
+
+    regionalSeeds[rKey] = { teams: result, skipped };
+  });
+
+  return { regionalSeeds, warnings };
+}
+
+function renderResult(targetEl, pgsTop, pgsQualified, twisInTop9, regionalSeeds, isSimulation, warnings, totalCount){
+  let warnHtml = '';
+  if (totalCount !== 24 && !isSimulation) {
+    warnings.unshift(`최종 진출팀이 ${totalCount}팀입니다 (예상: 24팀).`);
+  }
+  warnings.forEach(w => {
+    warnHtml += `<div class="warning">⚠ ${w}</div>`;
+  });
+
+  const pgsLabel = isSimulation ? '시뮬레이션 PGS 시드' : 'PGS 슬롯';
+  const simBadge = isSimulation ? '<span class="sim-tag">SIM</span>' : '';
+
+  let html = `
+    ${warnHtml}
+    <div class="result">
+      <div class="result-header">
+        <h2>EWC 2026 진출팀 ${simBadge}</h2>
+        <span class="count">${totalCount} / 24팀</span>
+      </div>
+
+      <div class="result-section">
+        <div class="result-section-title">👑 전년 우승팀 직행 (1팀)</div>
+        <div class="team-row direct">
+          <span class="team-name">TWISTED MINDS</span>
+          <span class="region-pill">EMEA</span>
+        </div>
+      </div>
+
+      <div class="result-section">
+        <div class="result-section-title">🏆 ${pgsLabel} (${pgsQualified.length}팀)${twisInTop9 ? ' — TWIS 포함 → 슬롯 미부여' : ''}</div>
+        ${pgsTop.map((t, i) => {
+          const isTwis = t.team === TWIS;
+          const rowClass = isSimulation && !isTwis ? 'simulated' : (isTwis ? 'twis-pgs' : '');
+          return `<div class="team-row ${rowClass}">
+            <span class="rank-badge">${isSimulation ? '🧪' : '#' + (i+1)}</span>
+            <span class="team-name">${t.team}${isTwis ? ' <small style="opacity:0.7;font-weight:normal">(직행과 중복 → 슬롯 미부여)</small>' : ''}</span>
+            <span class="region-pill">${getRegionLabel(t.team)}</span>
+            ${!isSimulation ? `<span class="points">${t.total}p</span>` : ''}
+          </div>`;
+        }).join('')}
+      </div>
+
+      <div class="result-section">
+        <div class="result-section-title">🚩 지역 시드 (${Object.values(regionalSeeds).reduce((s, r) => s + r.teams.length, 0)}팀)</div>
+        ${Object.keys(REGIONS).map(rKey => {
+          const seed = regionalSeeds[rKey];
+          const skipBadges = seed.skipped.map(s => {
+            let cls = 'pgs';
+            if (s.reason === 'TWIS 직행') cls = 'twis';
+            else if (s.reason.startsWith('시뮬')) cls = 'sim';
+            return `<span class="skip-badge ${cls}">${s.team} → ${s.reason}</span>`;
+          }).join('');
+          return `
+            <div class="regional-row">
+              <span class="regional-name">${REGIONS[rKey].name}</span>
+              <div class="regional-content">
+                <div>
+                  ${seed.teams.map(t => `<span class="region-team">${t}</span>`).join('') || '<span style="color: var(--text-muted); font-size: 12px;">없음</span>'}
+                </div>
+                ${skipBadges ? `<div style="margin-top: 4px;">${skipBadges}</div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="final-list">
+        <div class="result-section-title">📋 최종 진출팀 명단 (총 ${totalCount}팀)</div>
+        ${(() => {
+          const allTeams = [TWIS, ...pgsQualified, ...Object.values(regionalSeeds).flatMap(r => r.teams)];
+          return allTeams.map((t, i) => `<span class="final-team"><span class="n">${i+1}</span>${t}</span>`).join('');
+        })()}
+      </div>
+    </div>
+  `;
+
+  targetEl.innerHTML = html;
+}
+
+document.getElementById('calc-btn').addEventListener('click', function(){
+  const warningBox = document.getElementById('warning-box');
+  const resultBox = document.getElementById('result-box');
+  warningBox.innerHTML = '';
+  resultBox.innerHTML = '';
+
+  if (pgsData.length < 10) {
+    warningBox.innerHTML = '<div class="warning">⚠ 최소 10팀 이상 데이터가 필요합니다.</div>';
+    return;
+  }
+
+  const sorted = [...pgsData].map(d => ({ team: normalizeTeamName(d.team), displayTeam: d.team, total: getTotal(d) }))
+    .sort((a, b) => b.total - a.total);
+
+  const twisInTop9 = sorted.slice(0, 9).some(s => s.team === TWIS);
+  const pgsCount = twisInTop9 ? 10 : 9;
+  const pgsTop = sorted.slice(0, pgsCount);
+  const pgsQualified = pgsTop.filter(t => t.team !== TWIS).map(t => t.team);
+
+  const warnings = [];
+  if (sorted[pgsCount - 1] && sorted[pgsCount] && sorted[pgsCount - 1].total === sorted[pgsCount].total) {
+    warnings.push(`PGS ${pgsCount}위(${sorted[pgsCount-1].team})와 ${pgsCount+1}위(${sorted[pgsCount].team})가 동점(${sorted[pgsCount-1].total}p). 타이브레이커 확인 필요.`);
+  }
+
+  const { regionalSeeds, warnings: regionWarnings } = calculateQualifiers(pgsQualified, twisInTop9, false);
+  warnings.push(...regionWarnings);
+  
+  const totalCount = 1 + pgsQualified.length + Object.values(regionalSeeds).reduce((s, r) => s + r.teams.length, 0);
+  renderResult(resultBox, pgsTop, pgsQualified, twisInTop9, regionalSeeds, false, warnings, totalCount);
+});
+
+// ============ 시뮬레이션 모드 ============
+
+// 빠른 시나리오 프리셋
+const PRESETS = [
+  {
+    name: '1. DN SOOPers만 PGS 시드',
+    desc: 'PWS 1위가 PGS로 → T1 진출 확인',
+    teams: ['DN SOOPers']
+  },
+  {
+    name: '2. NAVI만 PGS 시드',
+    desc: 'PEC 1위 PGS → Team Vitality 진출',
+    teams: ['NAVI']
+  },
+  {
+    name: '3. NAVI + VP 둘 다',
+    desc: 'PEC 1,2위 모두 PGS → Vitality, Nemesis',
+    teams: ['NAVI', 'VIRTUS.PRO']
+  },
+  {
+    name: '4. Team Falcons만',
+    desc: 'PAS 1위 PGS → Godlike 진출',
+    teams: ['Team Falcons']
+  },
+  {
+    name: '5. Falcons + Liquid 둘 다',
+    desc: 'PAS 1,2위 PGS → Godlike + FURIA',
+    teams: ['Team Falcons', 'Team Liquid']
+  },
+  {
+    name: '7. Made in Thailand만',
+    desc: 'PTS 1위 PGS → Sharper Esport 진출',
+    teams: ['Made in Thailand']
+  },
+  {
+    name: '8. Anyone\'s Legend만',
+    desc: 'PVS 1위 PGS → Vicious Esports 진출',
+    teams: ["Anyone's Legend"]
+  },
+  {
+    name: '🔥 모든 지역 1위 9팀',
+    desc: '7개 지역 1위 + PCL 1,2위 = 9팀',
+    teams: ['DN SOOPers', 'NAVI', 'Team Falcons', 'Made in Thailand', "Anyone's Legend", 'SE', '17 Gaming', 'JD Gaming', 'VIRTUS.PRO']
+  },
+  {
+    name: '🔥 17 + JD 둘 다 PGS',
+    desc: 'PCL 1,2위 → 4AM + Petrichor',
+    teams: ['17 Gaming', 'JD Gaming']
+  }
+];
+
+function renderPresets(){
+  const grid = document.getElementById('preset-grid');
+  grid.innerHTML = '';
+  PRESETS.forEach((preset, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'preset-btn';
+    btn.innerHTML = `
+      <div class="preset-name">${preset.name}</div>
+      <div class="preset-desc">${preset.desc}</div>
+    `;
+    btn.addEventListener('click', function(){
+      simSelected = new Set(preset.teams);
+      updateSimUI();
+      runSimulation();
+    });
+    grid.appendChild(btn);
+  });
+}
+
+function renderSimGrid(){
+  const grid = document.getElementById('sim-grid');
+  grid.innerHTML = '';
+  
+  Object.keys(REGIONS).forEach(rKey => {
+    const card = document.createElement('div');
+    card.className = 'sim-region-card';
+    
+    const ranking = REGION_RANKINGS[rKey].slice(0, 4); // 1~4위 표시 (PGS로 갈 가능성 있는 팀들)
+    
+    card.innerHTML = `
+      <div class="sim-region-title">${REGIONS[rKey].name}</div>
+      ${ranking.map((team, i) => `
+        <div class="sim-team-item">
+          <label>
+            <input type="checkbox" data-team="${team}" ${simSelected.has(team) ? 'checked' : ''} />
+            <span class="rank">#${i+1}</span>
+            <span>${team}</span>
+          </label>
+        </div>
+      `).join('')}
+    `;
+    
+    grid.appendChild(card);
+  });
+  
+  grid.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', function(){
+      const team = this.dataset.team;
+      if (this.checked) {
+        if (simSelected.size >= 9) {
+          this.checked = false;
+          alert('PGS 슬롯은 최대 9팀까지만 선택 가능합니다.');
+          return;
+        }
+        simSelected.add(team);
+      } else {
+        simSelected.delete(team);
+      }
+      updateSimCount();
+    });
+  });
+  
+  updateSimCount();
+}
+
+function updateSimCount(){
+  document.getElementById('sim-count-badge').textContent = `선택: ${simSelected.size}팀`;
+}
+
+function updateSimUI(){
+  document.querySelectorAll('#sim-grid input[type="checkbox"]').forEach(cb => {
+    cb.checked = simSelected.has(cb.dataset.team);
+  });
+  updateSimCount();
+}
+
+document.getElementById('sim-clear-btn').addEventListener('click', function(){
+  simSelected.clear();
+  updateSimUI();
+  document.getElementById('sim-result-box').innerHTML = '';
+});
+
+document.getElementById('sim-all-1st-btn').addEventListener('click', function(){
+  simSelected = new Set();
+  Object.keys(REGION_RANKINGS).forEach(rKey => {
+    simSelected.add(REGION_RANKINGS[rKey][0]);
+  });
+  updateSimUI();
+});
+
+document.getElementById('sim-all-12-btn').addEventListener('click', function(){
+  simSelected = new Set();
+  let count = 0;
+  Object.keys(REGION_RANKINGS).forEach(rKey => {
+    if (count < 9) { simSelected.add(REGION_RANKINGS[rKey][0]); count++; }
+    if (count < 9) { simSelected.add(REGION_RANKINGS[rKey][1]); count++; }
+  });
+  updateSimUI();
+  alert(`최대 9팀 제한으로 인해 처음 ${simSelected.size}팀이 선택되었습니다.`);
+});
+
+function runSimulation(){
+  const resultBox = document.getElementById('sim-result-box');
+  
+  if (simSelected.size === 0) {
+    resultBox.innerHTML = '<div class="warning">⚠ 시뮬레이션할 팀을 1개 이상 선택해주세요.</div>';
+    return;
+  }
+  
+  // 시뮬레이션에서 선택된 팀들 = PGS 슬롯으로 간다고 가정
+  const simulatedPGS = Array.from(simSelected);
+  
+  // TWIS가 시뮬레이션 PGS에 포함되었는지 (실제로는 직행이므로 무관)
+  const twisInSim = simulatedPGS.includes(TWIS);
+  
+  // 가상의 pgsTop 객체 생성
+  const pgsTop = simulatedPGS.map(team => ({ team, total: 0 }));
+  
+  const { regionalSeeds, warnings } = calculateQualifiers(simulatedPGS, twisInSim, true);
+  
+  const totalCount = 1 + simulatedPGS.length + Object.values(regionalSeeds).reduce((s, r) => s + r.teams.length, 0);
+  
+  // 시뮬레이션은 9팀 미만이어도 OK (사용자가 부분 시나리오 테스트 가능)
+  const expectedTotal = 1 + simulatedPGS.length + 14; // TWIS + 시뮬PGS + 7지역×2
+  if (totalCount !== expectedTotal) {
+    warnings.unshift(`예상 진출팀(${expectedTotal})과 계산 결과(${totalCount})가 다릅니다.`);
+  }
+  
+  renderResult(resultBox, pgsTop, simulatedPGS, false, regionalSeeds, true, warnings, totalCount);
+}
+
+document.getElementById('sim-calc-btn').addEventListener('click', runSimulation);
+
+// 초기화
+renderTable();
+populateTeamSelect();
+renderPresets();
+renderSimGrid();
+</script>
+</body>
+</html>
